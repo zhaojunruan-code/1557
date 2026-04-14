@@ -14,28 +14,61 @@
     },
     "pages": [
         {
-            "path": "pages/index/index",
+            "path": "pages/home/index",
             "name": "首页"
         },
-      // #ifdef APP-ANDROID
-      {
-        "name": "权限弹窗",
-        "path": "pages/auth/index",
-        "style": {
-          "navigationStyle": "custom",
-          "backgroundColor": "transparent",
-          "app-plus": {
-            "animationType": "fade-in",
-            "background": "transparent",
-            "backgroundColor": "transparent",
-            "webviewBGTransparent": true,
-            "mask": "none",
-            "popGesture": "none",
-            "bounce": "none"
-          }
-        }
-      },
-      // #endif
+        {
+            "path": "pages/activities/index",
+            "name": "活动"
+        },
+        {
+            "path": "pages/community/index",
+            "name": "社区警务"
+        },
+        {
+            "path": "pages/profile/index",
+            "name": "我的"
+        },
+        {
+            "path": "pages/activity-detail/index",
+            "name": "活动详情"
+        },
+        {
+            "path": "pages/registration/index",
+            "name": "申请加入"
+        },
+        {
+            "path": "pages/gallery/index",
+            "name": "义警风采"
+        },
+        {
+            "path": "pages/education/index",
+            "name": "教育培训"
+        },
+        {
+            "path": "pages/honors/index",
+            "name": "荣誉墙"
+        },
+        {
+            "path": "pages/ranking/index",
+            "name": "积分排名"
+        },
+        {
+            "path": "pages/community-detail/index",
+            "name": "社区详情"
+        },
+        {
+            "path": "pages/my-organizations/index",
+            "name": "我的组织"
+        },
+        {
+            "path": "pages/my-activities/index",
+            "name": "我的活动"
+        },
+        {
+            "path": "pages/index/index",
+            "name": "旧首页"
+        },
         {
             "path": "pages/empty/index",
             "name": "空页面"
@@ -43,17 +76,25 @@
     ],
     "tabBar": {
         "color": "#999999",
-        "selectedColor": "#333333",
+        "selectedColor": "#3b82f6",
         "backgroundColor": "#ffffff",
         "borderStyle": "black",
         "list": [
             {
-                "pagePath": "pages/index/index",
+                "pagePath": "pages/home/index",
                 "text": "首页"
             },
             {
-                "pagePath": "pages/empty/index",
-                "text": "空页面"
+                "pagePath": "pages/activities/index",
+                "text": "活动"
+            },
+            {
+                "pagePath": "pages/community/index",
+                "text": "社区警务"
+            },
+            {
+                "pagePath": "pages/profile/index",
+                "text": "我的"
             }
         ]
     },

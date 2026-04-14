@@ -1,5 +1,5 @@
 <!--
-  description: 自定义tabbar
+  description: 自定义tabbar - 肃宁义警
 -->
 <template>
   <view
@@ -10,15 +10,11 @@
       class="tabbar-item"
       v-for="(item, index) in tabbarList"
       :key="index"
-      :class="[item.centerItem ? 'center-item' : '']"
       :style="{ width: `calc(100%/${tabbarList.length})` }"
       @click="useTabbar.handleChangeTabbar(item)"
     >
       <view class="item-top">
-        <image
-          :src="current == item.id ? item.selectIcon : item.icon"
-          mode="widthFix"
-        />
+        <text class="tab-icon" :class="[current == item.id ? 'tab-icon-active' : '']">{{ item.icon }}</text>
       </view>
       <view
         class="item-bottom"
@@ -31,11 +27,6 @@
 </template>
 <script setup>
 import { useTabbarStore } from "@/store/useTabbarStore"
-import { useUserStore } from "@/store/useUserStore"
-
-defineProps({
-  fixed: Boolean,
-})
 
 defineOptions({ name: "CustomTabbar" })
 
@@ -45,24 +36,28 @@ const tabbarList = [
   {
     id: 0,
     path: "/pages/home/index",
-    icon: "/static/tabbar/home.png",
-    selectIcon: "/static/tabbar/home_a.png",
+    icon: "🏠",
     text: "首页",
     centerItem: false,
   },
   {
     id: 1,
-    path: "/pages/message/index",
-    icon: "/static/tabbar/msg.png",
-    selectIcon: "/static/tabbar/msg_a.png",
-    text: "消息",
+    path: "/pages/activities/index",
+    icon: "🚩",
+    text: "活动",
     centerItem: false,
   },
   {
     id: 2,
-    path: "/pages/mine/index",
-    icon: "/static/tabbar/my.png",
-    selectIcon: "/static/tabbar/my_a.png",
+    path: "/pages/community/index",
+    icon: "👥",
+    text: "社区警务",
+    centerItem: false,
+  },
+  {
+    id: 3,
+    path: "/pages/profile/index",
+    icon: "👤",
     text: "我的",
     centerItem: false,
   },
@@ -72,26 +67,22 @@ const safeAreaBottom = ref(0)
 
 const updateCurrentTab = () => {
   const pages = getCurrentPages()
+  if (!pages.length) return
   const currentPage = pages[pages.length - 1]
   const route = currentPage.route
-
   const normalizedRoute = route.startsWith("/") ? route : `/${route}`
-
-  const tabbarItem = tabbarList.value.find((i) => i.path === normalizedRoute)
-
+  const tabbarItem = tabbarList.find((i) => i.path === normalizedRoute)
   if (tabbarItem) {
-    useTabbar.handleChangeTabbar(tabbarItem)
+    useTabbar.tabbarIndex = tabbarItem.id
   }
 }
 
 onMounted(() => {
   uni.hideTabBar()
-
   const systemInfo = uni.getSystemInfoSync()
   if (systemInfo.safeAreaInsets) {
     safeAreaBottom.value = systemInfo.safeAreaInsets.bottom || 0
   }
-
   updateCurrentTab()
 })
 
@@ -102,30 +93,23 @@ onShow(() => {
 const current = computed(() => useTabbar.tabbarIndex)
 </script>
 <style scoped lang="scss">
-view {
-  padding: 0;
-  margin: 0;
-  box-sizing: border-box;
-}
-
 .tabbar-container {
   position: fixed;
   bottom: 0;
   left: 0;
   width: 100%;
   min-height: 110rpx;
-  box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.3);
+  box-shadow: 0 -1px 6px 0 rgba(0, 0, 0, 0.08);
   display: flex;
   align-items: center;
   padding: 5rpx 0;
-  color: #000000;
+  color: #999999;
   z-index: 1000;
   background-color: #ffffff;
   box-sizing: border-box;
 }
 
-.tabbar-container .tabbar-item {
-  width: 20%;
+.tabbar-item {
   height: 100rpx;
   display: flex;
   flex-direction: column;
@@ -134,45 +118,29 @@ view {
   text-align: center;
 }
 
-.tabbar-container .item-active {
-  color: #27A046;
+.item-active {
+  color: #3b82f6;
 }
 
-.tabbar-container .center-item {
-  display: block;
-  position: relative;
-  box-sizing: border-box;
+.item-top {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.tabbar-container .tabbar-item .item-top {
-  width: 80rpx;
-  height: 80rpx;
-  padding: 10rpx;
+.tab-icon {
+  font-size: 44rpx;
 }
 
-.tabbar-container .center-item .item-top {
-  flex-shrink: 0;
-  width: 100rpx;
-  height: 100rpx;
-  position: absolute;
-  top: -50rpx;
-  left: calc(50% - 50rpx);
-  border-radius: 50%;
-  background-color: #ffffff;
+.tab-icon-active {
+  transform: scale(1.1);
 }
 
-.tabbar-container .tabbar-item .item-top image {
+.item-bottom {
+  font-size: 22rpx;
   width: 100%;
-  height: 100%;
-}
-
-.tabbar-container .tabbar-item .item-bottom {
-  font-size: 28rpx;
-  width: 100%;
-}
-
-.tabbar-container .center-item .item-bottom {
-  position: absolute;
-  bottom: 5rpx;
+  margin-top: 2rpx;
 }
 </style>
