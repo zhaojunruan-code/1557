@@ -1,0 +1,141 @@
+---
+description: 项目树状图
+globs: 
+alwaysApply: false
+---
+backend/
+├── .cursor/         # Cursor IDE specific configurations and rules
+│   └── rules/
+│       └── php/
+├── .vscode/         # VSCode editor configurations
+├── addons/          # FastAdmin 插件目录
+├── application/     # 应用目录 (MVC核心)
+│   ├── admin/       # 后台管理应用
+│   │   ├── behavior/    # 行为扩展
+│   │   ├── command/     # 命令行指令
+│   │   │   ├── Addon/     # 插件相关指令
+│   │   │   │   └── stubs/ # 指令模板
+│   │   │   ├── Api/       # API生成相关指令
+│   │   │   │   ├── lang/
+│   │   │   │   ├── library/
+│   │   │   │   └── template/
+│   │   │   ├── Crud/      # CRUD生成相关指令
+│   │   │   │   └── stubs/
+│   │   │   │       ├── html/
+│   │   │   │       └── mixins/
+│   │   │   ├── Install/   # 安装相关指令
+│   │   │   └── Min/       # 压缩打包指令
+│   │   │       └── stubs/
+│   │   ├── controller/  # 控制器 (处理请求逻辑)
+│   │   │   ├── auth/      # 权限认证相关控制器
+│   │   │   ├── general/   # 通用功能控制器 (如配置、附件)
+│   │   │   └── user/      # 用户管理相关控制器
+│   │   ├── lang/        # 语言包 (后台)
+│   │   │   └── zh-cn/   # 中文语言包
+│   │   │       ├── auth/
+│   │   │       ├── general/
+│   │   │       └── user/
+│   │   ├── library/     # 后台自定义类库
+│   │   │   └── traits/    # Traits 复用代码
+│   │   ├── model/       # 数据模型 (数据库交互)
+│   │   ├── validate/    # 数据验证器
+│   │   └── view/        # 视图模板 (后台界面)
+│   │       ├── addon/     # 插件视图
+│   │       ├── auth/      # 权限认证相关视图
+│   │       │   ├── admin/
+│   │       │   ├── adminlog/
+│   │       │   ├── group/
+│   │       │   └── rule/
+│   │       ├── category/  # 分类管理视图
+│   │       ├── command/   # 命令行相关视图
+│   │       ├── common/    # 公共视图 (如页头、页脚)
+│   │       ├── dashboard/ # 控制台视图
+│   │       ├── frontpackage/ # 前端打包管理视图
+│   │       ├── general/   # 通用功能视图
+│   │       │   ├── attachment/ # 附件管理视图
+│   │       │   ├── config/     # 配置管理视图
+│   │       │   └── profile/    # 个人资料视图
+│   │       ├── index/     # 后台首页视图
+│   │       ├── layout/    # 布局模板
+│   │       ├── third/     # 第三方登录相关视图
+│   │       └── user/      # 用户管理相关视图
+│   │           ├── group/   # 用户组视图
+│   │           ├── rule/    # 权限规则视图
+│   │           └── user/    # 用户列表视图
+│   ├── api/         # API接口应用
+│   │   ├── controller/ # API 控制器
+│   │   ├── lang/       # API 语言包
+│   │   │   └── zh-cn/
+│   │   ├── library/    # API 自定义类库
+│   │   └── validate/   # API 数据验证器
+│   ├── common/      # 公共模块 (跨应用共享)
+│   │   ├── behavior/   # 公共行为扩展
+│   │   ├── constant/   # 公共常量定义
+│   │   ├── controller/ # 公共控制器 (如基类)
+│   │   ├── core/       # 核心文件
+│   │   ├── exception/  # 异常处理
+│   │   ├── lang/       # 公共语言包
+│   │   │   └── zh-cn/
+│   │   ├── library/    # 公共类库
+│   │   │   └── token/    # Token处理
+│   │   │       └── driver/ # Token驱动
+│   │   ├── model/      # 公共数据模型
+│   │   └── view/       # 公共视图
+│   │       └── tpl/      # 模板文件
+│   ├── extra/       # 配置文件目录 (通常放第三方服务的配置)
+│   ├── index/       # 前台应用
+│   │   ├── controller/ # 前台控制器
+│   │   ├── lang/       # 前台语言包
+│   │   │   ├── en/     # 英文
+│   │   │   └── zh-cn/  # 中文
+│   │   └── view/       # 前台视图模板
+│   │       ├── common/
+│   │       ├── index/
+│   │       ├── layout/
+│   │       ├── third/
+│   │       └── user/
+│   └── database.php # 数据库配置文件
+│   └── ... (other config files like route.php, config.php) # 其他配置文件
+├── extend/          # 扩展类库目录 (Composer安装的库或自定义库)
+│   └── fast/        # FastAdmin 核心扩展库
+├── public/          # Web可访问目录 (静态资源和入口文件)
+│   ├── assets/      # 静态资源 (JS, CSS, Images, Fonts)
+│   │   ├── addons/    # 插件静态资源
+│   │   ├── css/       # CSS 样式
+│   │   │   └── skins/   # 主题皮肤
+│   │   ├── fonts/     # 字体文件
+│   │   │   ├── iconfont/
+│   │   │   └── lato/
+│   │   ├── img/       # 图片资源
+│   │   ├── js/        # JavaScript 脚本
+│   │   │   ├── backend/  # 后台 JS
+│   │   │   │   ├── auth/
+│   │   │   │   ├── general/
+│   │   │   │   └── user/
+│   │   │   └── frontend/ # 前台 JS
+│   │   └── less/      # LESS 预处理样式
+│   │       ├── bootstrap/
+│   │       │   └── mixins/
+│   │       ├── bootstrap-less/
+│   │       │   └── mixins/
+│   │       ├── fastadmin/
+│   │       └── skins/
+│   ├── template/    # 模板主题目录 (不常用)
+│   └── uploads/     # 用户上传文件目录
+│   └── index.php    # 应用入口文件
+│   └── ... (other public files like admin.php, robots.txt) # 其他公共访问文件
+├── runtime/         # 运行时目录 (缓存, 日志)
+├── .bowerrc         # Bower 配置文件
+├── .env             # 环境变量配置文件 (开发环境)
+├── .env.sample      # 环境变量配置文件示例
+├── .gitignore       # Git 忽略文件配置
+├── .htaccess        # Apache Web服务器配置 (用于URL重写)
+├── 404.html         # 404 错误页面
+├── bower.json       # Bower 包管理配置文件
+├── composer.json    # Composer 包管理配置文件
+├── index.html       # 可能是项目根目录的静态首页或占位符
+├── LICENSE          # 项目许可证文件
+├── newzy_fastadmin_.sql # 项目数据库备份或初始结构文件
+├── README.md        # 项目说明文档
+
+└── think            # ThinkPHP 命令行入口文件

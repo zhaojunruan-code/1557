@@ -1,0 +1,114 @@
+---
+description: 模型生成规范
+globs: 
+alwaysApply: false
+---
+# 模型生成规范（ThinkPHP 5.0）
+
+## 基本信息
+
+- **表名**：`mk_project`
+- **模型类名**：`Project`
+- **模型文件路径**：`application/common/model/Project.php`
+- **表注释**：群友项目表
+
+## 表结构字段说明
+
+| 字段名      | 类型           | 默认值 | 是否必填 | 说明             |
+|-------------|----------------|--------|----------|------------------|
+| id          | int            |        | 是       | 主键 ID          |
+| image       | varchar(255)   |        | 是       | 项目图片 URL     |
+| name        | varchar(255)   |        | 是       | 项目名称         |
+| describe    | text           |        | 否       | 项目描述         |
+| url         | varchar(255)   |        | 否       | 项目链接         |
+| createtime  | bigint         |        | 是       | 创建时间         |
+| updatetime  | bigint         |        | 是       | 更新时间         |
+
+## 模型设置
+- 继承自 `Base` 模型类。
+- 开启自动写入时间戳字段，类型为 `int`。
+- 时间戳字段名称：
+  - 创建时间字段：`createtime`
+  - 更新时间字段：`updatetime`
+- 追加属性：
+  - `createtime_text`：格式化显示创建时间为 `Y-m-d H:i:s`
+  - `iamge_text`
+  - `iamges_text`
+## 字段处理逻辑
+
+### 单图字段处理
+
+```php
+public function getImageTextAttr($value,$data)
+{
+    return !empty($data['image']) ? cdnurl($data['image'], true) : '';
+}
+```
+### 多图字段处理
+
+```php
+public function getImagesTextAttr($value, $data)
+    {
+        $images = [];
+        if (!empty($data['images'])) {
+            $images = explode(',', $data['images']);
+            foreach ($images as &$image) {
+                $image = cdnurl($image, true);
+            }
+        }
+        return $images;
+    }
+return $value;
+```
+
+### 时间戳转文本字段
+```php
+public function getCreatetimeTextAttr($value, $data)
+{
+    $value = $value ? $value : (isset($data['createtime']) ? $data['createtime'] : '');
+    return is_numeric($value) ? date("Y-m-d H:i:s", $value) : $value;
+}
+```
+## 模型示例代码
+```php
+<?php
+
+namespace app\common\model;
+
+use think\Model;
+
+class Project extends Base
+{
+    // 开启自动写入时间戳字段
+    protected $autoWriteTimestamp = 'int';
+
+    // 定义时间戳字段名
+    protected $createTime = 'createtime';
+    protected $updateTime = 'updatetime';
+
+    // 追加属性
+    protected $append = [
+        'createtime_text',
+        'image_text'
+    ];
+
+  public function getImageTextAttr($value,$data)
+    {
+        return !empty($data['image']) ? cdnurl($data['image'], true) : '';
+    }
+
+   public function getCreatetimeTextAttr($value, $data)
+    {
+    $value = $value ? $value : (isset($data['createtime']) ? $data['createtime'] : '');
+    return is_numeric($value) ? date("Y-m-d H:i:s", $value) : $value;
+    }
+}
+
+```
+
+## 错误示例 
+    * 表名  mk_carsery  模型名称首字母大写即可
+        - ✅ 正确: `Carsery`
+        - ❌ 错误: `CarSery`
+
+

@@ -1,0 +1,47 @@
+---
+description: 接口方法规范
+globs: 
+alwaysApply: false
+---
+# think-php 5.0 使用指南
+
+## 1. 参数传递与验证
+
+当需要传入参数时，请参考以下示例代码：
+
+```php
+public function domfun(IndexValidate $validate)
+{
+    $params = $this->request->param();
+    if (!$validate->scene(__FUNCTION__)->check($params)) {
+        $this->error($validate->getError(), '', ResponseCode::VALIDATE_CODE_COMMON);
+    }
+}
+```
+
+**说明**：参数的验证规则应编写在 `IndexValidate` 文件中。
+
+## 2. 多表操作
+
+对于涉及多表操作的场景，请确保事务的正确使用，参考如下示例：
+
+```php
+Db::startTrans();
+try {
+    // ... 执行数据库操作 ...
+    Db::commit();
+} catch (Exception $e) {
+    Db::rollback();
+    $this->error(__('失败'), [$e->getMessage(), $e->getLine()]);
+}
+$this->success('请求成功');
+```
+
+## 3. 分页查询
+
+如果需要分页查询，请使用如下代码：
+
+```php
+paginate($params['rows'] ?? 10);
+```
+```
